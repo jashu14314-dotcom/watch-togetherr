@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch movies and connect with friends using WatchTogether.">
+
+  <title>WatchTogether</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==============================
+       LOGIN AND SIGNUP
+  =============================== -->
+
+  <div class="auth-container" id="authContainer">
+
+    <div class="auth-card">
+
+      <div class="logo">W</div>
+
+      <h1>WatchTogether</h1>
+
+      <p class="subtitle">
+        Your friends. Your movies. Together.
+      </p>
+
+      <div class="auth-tabs">
+
+        <button type="button" id="loginTab" class="tab active">
+          Login
+        </button>
+
+        <button type="button" id="signupTab" class="tab">
+          Sign Up
+        </button>
+
+      </div>
+
+      <form id="authForm">
+
+        <input
+          id="name"
+          type="text"
+          placeholder="Your name"
+          class="hidden"
+        >
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          id="password"
+          type="password"
+          placeholder="Password"
+          required
+        >
+
+        <button id="submitBtn" type="submit" class="main-btn">
+          Login
+        </button>
+
+      </form>
+
+      <div class="separator">OR</div>
+
+      <button type="button" id="googleBtn" class="google-btn">
+        Continue with Google
+      </button>
+
+      <p id="message" class="message" aria-live="polite"></p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       MAIN DASHBOARD
+  =============================== -->
+
+  <div id="dashboard" class="dashboard hidden">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="side-brand">
+
+        <div class="mini-logo">W</div>
+
+        <b>WatchTogether</b>
+
+      </div>
+
+      <p class="side-label">WORKSPACE</p>
+
+      <div class="side-link active">
+        ⌂ &nbsp; Home
+      </div>
+
+      <div class="side-link">
+        ◉ &nbsp; Watch Rooms
+      </div>
+
+      <!-- CURRENT ROOM -->
+
+      <div class="sidebar-room-info">
+
+        <p class="side-label">CURRENT ROOM</p>
+
+        <h3 id="sidebarRoomName">
+          No active room
+        </h3>
+
+        <p id="sidebarRoomCode">
+          Join or create a room
+        </p>
+
+      </div>
+
+      <!-- ROOM MEMBERS -->
+
+      <div class="sidebar-members">
+
+        <div class="members-heading">
+
+          <span class="side-label">
+            VOICE CHANNEL MEMBERS
+          </span>
+
+          <span id="membersCount">0</span>
+
+        </div>
+
+        <div id="membersList" class="members-list">
+
+          <p class="member-empty">
+            No members yet
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- USER PROFILE -->
+
+      <div class="side-bottom">
+
+        <p id="dashboardUser">
+          User
+        </p>
+
+        <button
+          type="button"
+          id="logoutBtn"
+          class="logout-btn"
+        >
+          Log out
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    =============================== -->
+
+    <main class="main-content">
+
+
+      <!-- HOME DASHBOARD -->
+
+      <section id="homeView">
+
+        <header class="dashboard-header">
+
+          <div>
+
+            <p class="eyebrow">YOUR SPACE</p>
+
+            <h2>
+              Welcome,
+              <span id="userName">Friend</span>!
+            </h2>
+
+            <p class="subtext">
+              Ready for a watch party?
+            </p>
+
+          </div>
+
+          <div class="online-status">
+            ● Online
+          </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <div class="welcome-banner">
+
+          <div>
+
+            <p class="eyebrow">
+              WATCH. CHAT. CONNECT.
+            </p>
+
+            <h1>
+              Movies are better together.
+            </h1>
+
+            <p>
+              Create a room and invite your friends.
+            </p>
+
+          </div>
+
+          <div class="banner-icon">
+            ▶
+          </div>
+
+        </div>
+
+
+        <!-- CREATE AND JOIN ROOM -->
+
+        <div class="room-options">
+
+
+          <!-- CREATE ROOM -->
+
+          <div class="dashboard-card">
+
+            <div class="card-icon">
+              ＋
+            </div>
+
+            <h3>Create a room</h3>
+
+            <p>
+              Start a new private watch room.
+            </p>
+
+            <input
+              id="roomName"
+              type="text"
+              placeholder="Enter room name"
+              maxlength="35"
+            >
+
+            <button
+              type="button"
+              id="createRoomBtn"
+              class="main-btn"
+            >
+              Create room
+            </button>
+
+          </div>
+
+
+          <!-- JOIN ROOM -->
+
+          <div class="dashboard-card">
+
+            <div class="card-icon blue-icon">
+              ⇥
+            </div>
+
+            <h3>Join a room</h3>
+
+            <p>
+              Join your friends using their room code.
+            </p>
+
+            <input
+              id="joinCode"
+              type="text"
+              placeholder="Enter 6-character code"
+              maxlength="6"
+            >
+
+            <button
+              type="button"
+              id="joinRoomBtn"
+              class="join-btn"
+            >
+              Join room
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==============================
+           DISCORD STYLE WATCH ROOM
+      =============================== -->
+
+      <section id="roomView" class="hidden">
+
+
+        <!-- ROOM TOP BAR -->
+
+        <header class="room-topbar">
+
+          <div class="room-heading">
+
+            <div class="room-cover">
+              🎬
+            </div>
+
+            <div>
+
+              <p class="eyebrow">
+                LIVE WATCH ROOM
+              </p>
+
+              <h2 id="roomTitle">
+                Movie Night
+              </h2>
+
+              <p class="room-code-text">
+                Code:
+                <b id="roomCode"></b>
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="room-top-actions">
+
+            <span class="room-live-status">
+              ● ROOM LIVE
+            </span>
+
+            <button
+              type="button"
+              id="leaveRoomBtn"
+              class="logout-btn"
+            >
+              Leave room
+            </button>
+
+          </div>
+
+        </header>
+
+
+        <!-- MAIN ROOM LAYOUT -->
+
+        <div class="discord-room-layout">
+
+
+          <!-- ==============================
+               CENTER WATCH AREA
+          =============================== -->
+
+          <div class="watch-area">
+
+
+            <!-- SHARED MOVIE SCREEN -->
+
+            <section
+              class="screen-share-card"
+              id="screenShareCard"
+            >
+
+              <div class="screen-share-header">
+
+                <div>
+
+                  <h3>
+                    🎬 Shared Movie Screen
+                  </h3>
+
+                  <p id="screenShareStatus">
+                    Waiting for the host to share NetMirror
+                  </p>
+
+                </div>
+
+                <span class="quality-label">
+                  LIVE
+                </span>
+
+              </div>
+
+
+              <!-- MOVIE DISPLAY AREA -->
+
+              <div
+                class="screen-stage"
+                id="screenStage"
+              >
+
+                <video
+                  id="screenVideo"
+                  autoplay
+                  playsinline
+                  controls
+                  class="hidden"
+                ></video>
+
+
+                <!-- EMPTY SCREEN -->
+
+                <div
+                  id="screenEmpty"
+                  class="screen-empty"
+                >
+
+                  <div class="screen-empty-icon">
+                    🖥️
+                  </div>
+
+                  <h3>
+                    Your movie will appear here
+                  </h3>
+
+                  <p>
+                    Host: open NetMirror, then share its browser tab.
+                  </p>
+
+                </div>
+
+
+                <!-- CAMERA VIDEOS MOVE HERE DURING FULLSCREEN -->
+
+                <div
+                  id="fullscreenCameraSlot"
+                  class="fullscreen-camera-slot"
+                ></div>
+
+              </div>
+
+
+              <!-- SCREEN SHARING CONTROLS -->
+
+              <div class="screen-controls">
+
+                <button
+                  type="button"
+                  id="startShareBtn"
+                  class="main-btn"
+                  disabled
+                >
+                  ⊡ Share NetMirror tab
+                </button>
+
+                <button
+                  type="button"
+                  id="stopShareBtn"
+                  class="secondary-btn"
+                  disabled
+                >
+                  Stop sharing
+                </button>
+
+                <button
+                  type="button"
+                  id="fullScreenBtn"
+                  class="secondary-btn"
+                >
+                  ⛶ Fullscreen movie
+                </button>
+
+              </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 PARTICIPANT VIDEO CALL
+            =============================== -->
+
+            <section class="participant-section">
+
+
+              <div class="participant-heading">
+
+                <div>
+
+                  <h3>
+                    People in the call
+                  </h3>
+
+                  <p>
+                    Friends' cameras appear below the movie.
+                  </p>
+
+                </div>
+
+                <span id="callMemberCount">
+                  0 in call
+                </span>
+
+              </div>
+
+
+              <!-- VIDEO TILES -->
+
+              <div
+                id="videoGrid"
+                class="video-grid"
+              >
+
+                <div class="video-placeholder">
+
+                  Camera tiles will appear here when you join.
+
+                </div>
+
+              </div>
+
+
+              <!-- CALL CONTROLS -->
+
+              <div class="video-controls">
+
+
+                <button
+                  type="button"
+                  id="startCallBtn"
+                  class="main-btn"
+                >
+                  Join call
+                </button>
+
+
+                <button
+                  type="button"
+                  id="muteBtn"
+                  class="secondary-btn"
+                  disabled
+                >
+                  🎙 Mute
+                </button>
+
+
+                <button
+                  type="button"
+                  id="cameraBtn"
+                  class="secondary-btn"
+                  disabled
+                >
+                  📷 Camera off
+                </button>
+
+
+                <button
+                  type="button"
+                  id="leaveCallBtn"
+                  class="leave-call-btn"
+                  disabled
+                >
+                  ☎ Leave call
+                </button>
+
+
+              </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 STREAMING LINK SHARING
+            =============================== -->
+
+            <section class="dashboard-card link-card">
+
+              <h3>
+                Share a NetMirror / streaming URL
+              </h3>
+
+              <p>
+                Share a movie link with everyone in this room.
+              </p>
+
+              <div class="link-row">
+
+                <input
+                  id="streamUrl"
+                  type="url"
+                  placeholder="Paste NetMirror URL here"
+                >
+
+                <button
+                  type="button"
+                  id="shareLinkBtn"
+                  class="main-btn"
+                >
+                  Share link
+                </button>
+
+              </div>
+
+              <div
+                id="sharedLink"
+                class="shared-link"
+              >
+                No link shared yet
+              </div>
+
+            </section>
+
+
+          </div>
+
+
+          <!-- ==============================
+               RIGHT SIDE CHAT
+          =============================== -->
+
+          <aside class="chat-panel">
+
+
+            <div class="chat-panel-heading">
+
+              <div>
+
+                <h3>
+                  💬 Room chat
+                </h3>
+
+                <p>
+                  Chat while watching together.
+                </p>
+
+              </div>
+
+              <span class="chat-online-dot"></span>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div
+              id="chatMessages"
+              class="chat-messages"
+              aria-live="polite"
+            ></div>
+
+
+            <!-- CHAT FORM -->
+
+            <form
+              id="chatForm"
+              class="chat-form"
+            >
+
+              <input
+                id="chatInput"
+                type="text"
+                placeholder="Message the room..."
+                autocomplete="off"
+              >
+
+              <button
+                type="submit"
+                class="send-btn"
+                aria-label="Send message"
+              >
+                ➤
+              </button>
+
+            </form>
+
+          </aside>
+
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- NOTIFICATION -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- MAIN JAVASCRIPT -->
+
+  <script
+    type="module"
+    src="script.js"
+  ></script>
+
+</body>
+
+</html>
